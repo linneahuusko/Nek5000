@@ -62,6 +62,7 @@ c       Only initialize once
       endif
 
       if (ifield.eq.1) then
+        write(6,6) 'Filter is activated for velocity'
 c       Apply the filter
 c       to velocity fields
         if (jp.eq.0) then 
@@ -97,7 +98,8 @@ c         and add to forcing term
       else
 
 c       Apply filter to temp/passive scalar fields
-        if (jp.eq.0) then
+         if (jp.eq.0) then
+          write(6,6) 'Filter is activated for temperature'
           call build_hpf_fld(ta1,t(1,1,1,1,ifield-1),
      $         hpf_op,lx1,lz1)
 
@@ -271,7 +273,8 @@ c
 c     Output normalized transfer function
       k0 = lx1+1
       if (nio.eq.0) then
-        write(6,6) 'HPF :',((1.-diag(k)), k=1,lx1*lx1,k0)
+         write(6,6) 'HPF :',((1.-diag(k)), k=1,lx1*lx1,k0)
+         write(6,6) 'Here!'
    6    format(a8,16f9.6,6(/,8x,16f9.6))
       endif
 
