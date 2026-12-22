@@ -94,7 +94,7 @@ c        decay in wave space
       if ( ifflow .and. .not. ifmhd ) if_fltv = .true.
       if ( ifmhd                    ) if_fltv = .true.
       if ( .not.ifbase              ) if_fltv = .false. ! base-flow frozen
-      if ( .not. iffilter(1)        ) if_fltv = .false. 
+      if ( .not. iffilter(1)        ) if_fltv = .false.
 
       if ( if_fltv ) then
          call filterq(vx,intv,lx1,lz1,wk1,wk2,intt,if3d,umax)
@@ -102,7 +102,7 @@ c        decay in wave space
          if (if3d)
      $   call filterq(vz,intv,lx1,lz1,wk1,wk2,intt,if3d,wmax)
 
-         if (ifsplit.and..not.iflomach) 
+         if (ifsplit.and..not.iflomach)
      $      call filterq(pr,intv,lx1,lz1,wk1,wk2,intt,if3d,pmax)
 
          if (ifpert) then
@@ -130,7 +130,7 @@ c         omax(2) = glmax(vmax,1)
 c         omax(3) = glmax(wmax,1)
          mmax = ldim
       endif
-         
+
       nfldt = 1+npscal
       do ifld=1,nfldt
          ifield = ifld + 1
@@ -154,7 +154,7 @@ c            else
 c               write(6,1) istep,ifield,umax,vmax
 c            endif
 c    1       format(4x,i7,i3,' qfilt:',1p3e12.4)
-c            if(ifheat) 
+c            if(ifheat)
 c     &            write(6,'(1p50e12.4)') (tmax(k),k=1,nfldt)
 c      endif
 
@@ -372,7 +372,7 @@ c-----------------------------------------------------------------------
       dimension a    (lx1,ly1,lz1,lelv)
      $        , b    (lx1,lz1,6,lelv)
      $        , c    (lx1,lz1,6,lelv)
-     $        , area (lx1,lz1,6,lelv) 
+     $        , area (lx1,lz1,6,lelv)
       call dsset(lx1,ly1,lz1)
       iface  = eface1(ifc)
       js1    = skpdat(1,iface)
@@ -389,10 +389,10 @@ c-----------------------------------------------------------------------
          sum=sum+a(j1,j2,1,ie)*b(i,1,ifc,ie)*c(i,1,ifc,ie)
      $          *area(i,1,ifc,ie)
       end do
-      end do 
+      end do
       facint2=sum
       return
-      end 
+      end
 c-----------------------------------------------------------------------
       subroutine out_csrmats(acsr,ia,ja,n,name9)
       real    acsr(1)
@@ -525,7 +525,7 @@ c-----------------------------------------------------------------------
 
       integer e
       real jacmil
- 
+
       ntot  = lx1*ly1*lz1*nelt
       nxyz  = lx1*ly1*lz1
       nx    = lx1 - 1      ! Polynomial degree
@@ -791,7 +791,7 @@ c
       L(1) = x
 c
       do j=2,N
-         L(j) = ( (2*j-1) * x * L(j-1) - (j-1) * L(j-2) ) / j 
+         L(j) = ( (2*j-1) * x * L(j-1) - (j-1) * L(j-2) ) / j
       enddo
 c
       return
@@ -807,7 +807,7 @@ c        ^
 c    d_k |
 c        |                 |
 c     1  |__________      _v_
-c        |          -_     
+c        |          -_
 c        |            \  wght
 c        |             \  ___
 c        |             |   ^
@@ -890,15 +890,15 @@ c     real valued random variables.
 c
 c     variances and covariances can be computed in a post-processing step:
 c
-c        var(X)   := E(X^X) - E(X)*E(X) 
-c        cov(X,Y) := E(X*Y) - E(X)*E(Y)  
+c        var(X)   := E(X^X) - E(X)*E(X)
+c        cov(X,Y) := E(X*Y) - E(X)*E(Y)
 c
 c     Note: The E-operator is linear, in the sense that the expected
 c           value is given by E(X) = 1/N * sum[ E(X)_i ], where E(X)_i
 c           is the expected value of the sub-ensemble i (i=1...N).
 c
-      include 'SIZE'  
-      include 'TOTAL' 
+      include 'SIZE'
+      include 'TOTAL'
       include 'AVG'
 
       logical ifverbose
@@ -975,7 +975,7 @@ c
      &                 ntott,'psav',ifverbose)
          enddo
 
-         ! compute averages E(X^2) 
+         ! compute averages E(X^2)
          call avg2    (urms,vx,alpha,beta,ntot ,'ums ',ifverbose)
          call avg2    (vrms,vy,alpha,beta,ntot ,'vms ',ifverbose)
          call avg2    (wrms,vz,alpha,beta,ntot ,'wms ',ifverbose)
@@ -1145,7 +1145,7 @@ c
          enddo
 c
 c        Energy in each spatial direction
-c        
+c
          amp2_t = 0
          do k=m+1,nx
          do j=1,m
@@ -1154,7 +1154,7 @@ c
          enddo
          enddo
          enddo
-c        
+c
          amp2_s = 0
          do k=1,m
          do j=m+1,nx
@@ -1163,7 +1163,7 @@ c
          enddo
          enddo
          enddo
-c        
+c
          amp2_r = 0
          do k=1,m
          do j=1,m
@@ -1200,16 +1200,16 @@ c
          if (amp2_l.eq.0) return
 c
 c        Energy in each spatial direction
-c        
+c
          amp2_t = 0
-c        
+c
          amp2_s = 0
          do j=m+1,nx
          do i=1,m
             amp2_s = amp2_s + uh(i,j,k)**2
          enddo
          enddo
-c        
+c
          amp2_r = 0
          do j=1,m
          do i=m+1,nx
@@ -1333,7 +1333,7 @@ C       write byte-ordering test pattern to byte file...
 C       formatted i/o
         WRITE(24,'(6G11.4)')(CDRROR,I=1,nlxy)
       ENDIF
- 
+
       return
       end
 c-----------------------------------------------------------------------
@@ -1448,7 +1448,7 @@ c
       excode(6) = 'T '
       nthings   =  3
 
-      ierr = 0 
+      ierr = 0
       if (nid.eq.0) then
          call blank(outfile,20)
          if (ifld.lt.100) then
@@ -1628,8 +1628,8 @@ c     Scale is a user-supplied multiplier so that results may be
 c     scaled to any convenient non-dimensionalization.
 c
 c
-      INCLUDE 'SIZE'  
-      INCLUDE 'TOTAL' 
+      INCLUDE 'SIZE'
+      INCLUDE 'TOTAL'
 
       common /cvflow_r/ flow_rate,base_flow,domain_length,xsec
      $                , scale_vf(3)
@@ -1661,7 +1661,7 @@ c    Add mean_pressure_gradient.X to p:
          dpdz_mean = -scale_vf(3)
       endif
 
-      call add2s2(pm1,xm1,dpdx_mean,n)  ! Doesn't work if object is cut by 
+      call add2s2(pm1,xm1,dpdx_mean,n)  ! Doesn't work if object is cut by
       call add2s2(pm1,ym1,dpdy_mean,n)  ! periodicboundary.  In this case,
       call add2s2(pm1,zm1,dpdz_mean,n)  ! set ._mean=0 and compensate in
 c
@@ -1722,7 +1722,7 @@ c
 
             call cmult(dgtq,scale,12)
 
-            dragpx(iobj) = dragpx(iobj) + dgtq(1,1)  ! pressure 
+            dragpx(iobj) = dragpx(iobj) + dgtq(1,1)  ! pressure
             dragpy(iobj) = dragpy(iobj) + dgtq(2,1)
             dragpz(iobj) = dragpz(iobj) + dgtq(3,1)
 
@@ -1730,7 +1730,7 @@ c
             dragvy(iobj) = dragvy(iobj) + dgtq(2,2)
             dragvz(iobj) = dragvz(iobj) + dgtq(3,2)
 
-            torqpx(iobj) = torqpx(iobj) + dgtq(1,3)  ! pressure 
+            torqpx(iobj) = torqpx(iobj) + dgtq(1,3)  ! pressure
             torqpy(iobj) = torqpy(iobj) + dgtq(2,3)
             torqpz(iobj) = torqpz(iobj) + dgtq(3,3)
 
@@ -1877,7 +1877,7 @@ c
         enddo
        enddo
 
-      elseif (ifaxis) then  ! AXISYMMETRIC CASE  
+      elseif (ifaxis) then  ! AXISYMMETRIC CASE
 
 c
 c        Notation:                       ( 2  x  Acheson, p. 353)
@@ -1906,7 +1906,7 @@ c
      $           2*(vr(i)*rym1(i,1,1,e)+vs(i)*sym1(i,1,1,e))
 
                if (r.gt.0) then                              ! e_@@
-                  sij(i,3,e) = v(i,e)/r  ! v / r 
+                  sij(i,3,e) = v(i,e)/r  ! v / r
                else
                   sij(i,3,e) = j*  ! L'Hopital's rule: e_@@ = dv/dr
      $            2*(vr(i)*rym1(i,1,1,e)+vs(i)*sym1(i,1,1,e))
@@ -1917,7 +1917,7 @@ c
      $              vr(i)*rxm1(i,1,1,e)+vs(i)*sxm1(i,1,1,e) )
 
                if (r.gt.0) then                             ! e_r@
-                  sij(i,5,e) = j*  ! dw/dy 
+                  sij(i,5,e) = j*  ! dw/dy
      $              ( wr(i)*rym1(i,1,1,e)+ws(i)*sym1(i,1,1,e) )
      $              - w(i,e) / r
                else
@@ -2137,8 +2137,8 @@ c     Scale is a user-supplied multiplier so that results may be
 c     scaled to any convenient non-dimensionalization.
 c
 c
-      INCLUDE 'SIZE'  
-      INCLUDE 'TOTAL' 
+      INCLUDE 'SIZE'
+      INCLUDE 'TOTAL'
 
       real    strsmx(maxobj),x0(3),w1(0:maxobj)
       logical ifdout,iftout
@@ -2171,7 +2171,7 @@ c    Add mean_pressure_gradient.X to p:
          dpdz_mean = -scale_vf(3)
       endif
 
-      call add2s2(pm1,xm1,dpdx_mean,n)  ! Doesn't work if object is cut by 
+      call add2s2(pm1,xm1,dpdx_mean,n)  ! Doesn't work if object is cut by
       call add2s2(pm1,ym1,dpdy_mean,n)  ! periodicboundary.  In this case,
       call add2s2(pm1,zm1,dpdz_mean,n)  ! set ._mean=0 and compensate in
 c
@@ -2398,7 +2398,7 @@ c        call opdssum(xb,yb,zb)             ! not just fluid domain.
             call add2(ym1,yb,n)
             call add2(zm1,zb,n)
          endif
-         
+
          xx = glamax(xb,n)
          yx = glamax(yb,n)
          zx = glamax(zb,n)
@@ -2414,7 +2414,7 @@ c        call opdssum(xb,yb,zb)             ! not just fluid domain.
 
       param(59) = 1.       ! ifdef = .true.
       call geom_reset(1)   ! reset metrics, etc.
-      
+
       return
       end
 c-----------------------------------------------------------------------
@@ -2429,7 +2429,7 @@ c-----------------------------------------------------------------------
       else
          call gh_face_extend_3d(x,zg,n,gh_type,e,v)
       endif
-      
+
       return
       end
 c-----------------------------------------------------------------------
@@ -3214,7 +3214,7 @@ c     . Set div U > 0 in elements with 'O  ' bc.
 c
 c     . rq is nominally the ratio of Qout/Qin and is typically 1.5
 c
-c     . uin is normally zero, unless your flow is zero everywhere 
+c     . uin is normally zero, unless your flow is zero everywhere
 c
 c     . d and m1 are work arrays of size (lx1,ly1,lz1,lelt), assumed persistant
 c
@@ -3385,7 +3385,7 @@ c     enddo
       enddo
       call icopy(matype(-5,nfld),matype(-5,nfield),16)
 
-      param(7) = param(1)  ! rhoCP   = rho
+!      param(7) = param(1)  ! rhoCP   = rho ***** Removed by Linnea 2025-01-29
       param(8) = param(2)  ! conduct = dyn. visc
 
       ifheat          = .true.
@@ -3420,16 +3420,16 @@ c-----------------------------------------------------------------------
 c
 c     Examples:
 c
-c     ! average field in z and then in x 
+c     ! average field in z and then in x
 c     idir = 3 ! z
 c     call gtpp_gs_setup(igs_z,nelx*nely,1,nelz,idir)
 c     call planar_avg(uavg_z,u,igs_z)
 c     idir = 1 ! x
 c     call gtpp_gs_setup(igs_x,nelx,nely,nelz,idir)
 c     call planar_avg(uavg_xz,uavg,igs_z)
-c    
+c
 c     Note, mesh has to be extruded in idir (tensor product)
-c 
+c
       include 'SIZE'
       include 'TOTAL'
 

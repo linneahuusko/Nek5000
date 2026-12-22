@@ -11,7 +11,7 @@ function onexit() {
 : ${FC:="gfortran"}
 : ${CC:="gcc"}
 : ${bin_nek_tools:=`cd ../bin && pwd`}
-: ${MAXNEL:=150000}
+: ${MAXNEL:=3000000}
 
 if [ $# -eq 0 ] || [ $1 == '-h' ] || [ $1 == '-help' ]; then
    echo "Usage: maketools [clean|all|tool(s)]"

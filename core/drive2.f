@@ -1783,7 +1783,7 @@ C-----------------------------------------------------------------------
       isolver = param(40)
 
       if (isolver.eq.0) then      ! semg_xxt
-         if (nelgt.gt.350000)
+         if (nelgt.gt.600000)
      $   call exitti('problem size too large for XXT solver!$',0)
          call set_overlap
       else if (isolver.eq.1) then ! semg_amg
