@@ -1548,6 +1548,11 @@ c
       courno = max(cflp,cflm)
 
       if (nio.eq.0) write(6,1) istep,time,dt,cflp,cflm
+      if (nio.eq.0) then
+         open(unit=60, file='cfl.txt', position='append')
+         write(60,*) time, ",", cflp
+         close(60)
+      endif
     1 format(i9,1p4e15.7,' CFL')
 
       return

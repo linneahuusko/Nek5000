@@ -1,7 +1,7 @@
       subroutine plan1 (igeom)
 C-------------------------------------------------------------------------
 C
-C     Compute pressure and velocity using consistent approximation spaces.     
+C     Compute pressure and velocity using consistent approximation spaces.
 C
 C-------------------------------------------------------------------------
       include 'SIZE'
@@ -47,7 +47,7 @@ C
 C... no steady state
          IFSTUZ = .FALSE.
          IF (IFSTUZ) THEN
-            IF (NIO.EQ.0) WRITE (6,*) 
+            IF (NIO.EQ.0) WRITE (6,*)
      $      'Steady state reached in the fluid solver'
             return
          ENDIF
@@ -214,7 +214,7 @@ C
       IF (TOLSPL.LT.TOLMIN) THEN
          TOLOLD = TOLSPL
          TOLSPL = TOLMIN
-         IF (NIO.EQ.0) 
+         IF (NIO.EQ.0)
      $   WRITE (6,*) 'Relax the pressure tolerance ',TOLSPL,TOLOLD
       ENDIF
       return
@@ -222,7 +222,7 @@ C
 c------------------------------------------------------------------------
       subroutine ortho (respr)
 
-C     Orthogonalize the residual in the pressure solver with respect 
+C     Orthogonalize the residual in the pressure solver with respect
 C     to (1,1,...,1)T  (only if all Dirichlet b.c.).
 
       include 'SIZE'
@@ -297,7 +297,7 @@ C-----------------------------------------------------------------------
       subroutine opgrad (out1,out2,out3,inp)
 C---------------------------------------------------------------------
 C
-C     Compute OUTi = Di*INP, i=1,2,3. 
+C     Compute OUTi = Di*INP, i=1,2,3.
 C     the gradient of the scalar field INP.
 C     Note: OUTi is defined on the pressure mesh !!!
 C
@@ -321,7 +321,7 @@ C---------------------------------------------------------------------
       NTOT2 = lx2*ly2*lz2*NELV
       CALL MULTD (OUT1,INP,RXM2,SXM2,TXM2,1,iflg)
       CALL MULTD (OUT2,INP,RYM2,SYM2,TYM2,2,iflg)
-      IF (ldim.EQ.3) 
+      IF (ldim.EQ.3)
      $CALL MULTD (OUT3,INP,RZM2,SZM2,TZM2,3,iflg)
 C
       return
@@ -378,7 +378,7 @@ C
 
       do e=1,nelv
 
-C       Use the appropriate derivative- and interpolation operator in 
+C       Use the appropriate derivative- and interpolation operator in
 C       the y-direction (= radial direction if axisymmetric).
         if (ifaxis) then
          ly12   = ly1*ly2
@@ -415,7 +415,7 @@ C
        if (ldim.eq.2) then
          if (.not.ifdfrm(e) .and. ifalgn(e)) then
 C
-            if (      ifrsxy(e).and.isd.eq.1  .or. 
+            if (      ifrsxy(e).and.isd.eq.1  .or.
      $           .not.ifrsxy(e).and.isd.eq.2) then
 C
                call col3 (ta1,wx,rm2(1,e),nxyz2)
@@ -495,9 +495,9 @@ C
 
          endif
 
-       endif         
+       endif
 C
-C     If axisymmetric, add an extra diagonal term in the radial 
+C     If axisymmetric, add an extra diagonal term in the radial
 C     direction (only if solving the momentum equations and ISD=2)
 C     NOTE: lz1=lz2=1
 C
@@ -540,7 +540,7 @@ C---------------------------------------------------------------------
 C
 C     Compute D*X
 C     X    : input variable, defined on M1
-C     DX   : output variable, defined on M2 (note: D is rectangular)   
+C     DX   : output variable, defined on M2 (note: D is rectangular)
 C     RM2 : RXM2, RYM2 or RZM2
 C     SM2 : SXM2, SYM2 or SZM2
 C     TM2 : TXM2, TYM2 or TZM2
@@ -592,7 +592,7 @@ C
 
       do e=1,nelv
 
-c        Use the appropriate derivative- and interpolation operator in 
+c        Use the appropriate derivative- and interpolation operator in
 c        the y-direction (= radial direction if axisymmetric).
          if (ifaxis) then
             ly12   = ly1*ly2
@@ -610,7 +610,7 @@ c        the y-direction (= radial direction if axisymmetric).
          if (ldim.eq.2) then
             if (.not.ifdfrm(e) .and. ifalgn(e)) then
 c
-               if (      ifrsxy(e).and.isd.eq.1  .or. 
+               if (      ifrsxy(e).and.isd.eq.1  .or.
      $              .not.ifrsxy(e).and.isd.eq.2) then
                   call mxm     (dxm12,lx2,x(1,e),lx1,ta1,nyz1)
                   call mxm     (ta1,lx2,iytm12,ly1,dx(1,e),ly2)
@@ -702,7 +702,7 @@ C        Collocate with the weights on the pressure mesh
          endif
        endif
 
-c        If axisymmetric, add an extra diagonal term in the radial 
+c        If axisymmetric, add an extra diagonal term in the radial
 c        direction (ISD=2).
 c        NOTE: lz1=lz2=1
 
@@ -742,7 +742,7 @@ c-----------------------------------------------------------------------
       subroutine ophx (out1,out2,out3,inp1,inp2,inp3,h1,h2)
 C----------------------------------------------------------------------
 C
-C     OUT = (H1*A+H2*B) * INP  
+C     OUT = (H1*A+H2*B) * INP
 C
 C----------------------------------------------------------------------
       include 'SIZE'
@@ -987,7 +987,7 @@ C----------------------------------------------------------------
       COMMON /CPRINT/ IFPRINT, IFHZPC
       LOGICAL         IFPRINT, IFHZPC
       integer*8 ntotg,nxyz
- 
+
       nxyz   = lx1*ly1*lz1
       ntotg  = nxyz*nelgv
       ntot1  = nxyz*nelv
@@ -1016,7 +1016,7 @@ C
          OTR1 = GLSUM (R1,NTOT1)
          TOLMIN = 10.*ABS(OTR1)
          IF (TOL .LT. TOLMIN) THEN
-             if (nid.eq.0) 
+             if (nid.eq.0)
      $       write(6,*) 'Resetting tol in EPREC:(old,new)',tol,tolmin
              TOL = TOLMIN
          ENDIF
@@ -1158,10 +1158,10 @@ C--------------------------------------------------------------
 C
 C     DU   - dU/dx or dU/dy or dU/dz
 C     U    - a field variable defined on mesh 1
-C     RM1  - dr/dx or dr/dy or dr/dz  
+C     RM1  - dr/dx or dr/dy or dr/dz
 C     SM1  - ds/dx or ds/dy or ds/dz
 C     TM1  - dt/dx or dt/dy or dt/dz
-C     JM1  - the Jacobian   
+C     JM1  - the Jacobian
 C     IMESH - topology: velocity (1) or temperature (2) mesh
 C
 C--------------------------------------------------------------
@@ -1230,7 +1230,7 @@ C     IMPORTANT NOTE: Use the scratch-arrays carefully!!!!!
 C
 C     The common-block SCRNS is used in CONV1 and CONV2.
 C     The common-blocks CTMP0 and CTMP1 are also used as scratch-arrays
-C     since there is no direct stiffness summation or Helmholtz-solves. 
+C     since there is no direct stiffness summation or Helmholtz-solves.
 C
 C--------------------------------------------------------------------
       include 'SIZE'
@@ -1247,7 +1247,7 @@ C
 C
 C     Arrays in parameter list
 C
-      REAL    CONV (LX1,LY1,LZ1,1) 
+      REAL    CONV (LX1,LY1,LZ1,1)
       REAL    FI   (LX1,LY1,LZ1,1)
 C
 C
@@ -1273,7 +1273,7 @@ C
          CALL ADD2S2 (CONV,MDMFI,0.5,NTOT1)
 C
          CALL COL3   (MDMFI,DMFI,CMASK2,NTOT1)
-         CALL ADD2   (CONV,MDMFI,NTOT1)      
+         CALL ADD2   (CONV,MDMFI,NTOT1)
 C
          CALL CONV2  (DMFI,MFI)
          CALL COL3   (MDMFI,DMFI,CMASK1,NTOT1)
@@ -1289,7 +1289,7 @@ C
          CALL ADD2S2 (CONV,MDMFI,-1.,NTOT1)
 C
          CALL COL3   (MDMFI,DMFI,CMASK2,NTOT1)
-         CALL ADD2S2 (CONV,MDMFI,0.5,NTOT1)      
+         CALL ADD2S2 (CONV,MDMFI,0.5,NTOT1)
       ENDIF
 C
       return
@@ -1303,7 +1303,7 @@ C
 C--------------------------------------------------------------------
       include 'SIZE'
       include 'TOTAL'
-      REAL           DTFI (LX1,LY1,LZ1,1) 
+      REAL           DTFI (LX1,LY1,LZ1,1)
       REAL           FI   (LX1,LY1,LZ1,1)
       COMMON /SCRNS/ TA1  (LX1,LY1,LZ1,LELV)
      $ ,             TA2  (LX1,LY1,LZ1,LELV)
@@ -1345,7 +1345,7 @@ C
       ELSE
 C
 C     3-dimensional case
-C      
+C
       CALL COL4 (TA1,RXM1,VX,FI,NTOT1)
       CALL COL4 (TA2,RYM1,VY,FI,NTOT1)
       CALL COL4 (TA3,RZM1,VZ,FI,NTOT1)
@@ -1454,7 +1454,7 @@ C----------------------------------------------------------------------
 
 c     Adding this call allows prescribed pressure bc for PnPn-2
 c     if (.not.ifsplit.and..not.ifstrs)         call bcneutr
-      
+
       tmakf=tmakf+(dnekclock()-etime1)
 
       return
@@ -1516,7 +1516,7 @@ C
       subroutine advab
 C---------------------------------------------------------------
 C
-C     Eulerian scheme, add convection term to forcing function 
+C     Eulerian scheme, add convection term to forcing function
 C     at current time step.
 C
 C---------------------------------------------------------------
@@ -1654,7 +1654,7 @@ C
          DT2 = DTLAG(3)
          AB2  = (DT0/DT2)*((DT0/3.+DT1/2.)/(DT1+DT2))
          AB1  = -(DT0/DT1)*(0.5+(DT0/3.+DT1/2.)/DT2)
-         AB0  = 1.-AB1-AB2 
+         AB0  = 1.-AB1-AB2
       ENDIF
       return
       END
@@ -1663,9 +1663,9 @@ C
 C-----------------------------------------------------------------------
 C
 C     Compute Adams-Bashforth coefficients (order NAB, less or equal to 3)
-C     
+C
 C     NBD .EQ. 1
-C     Standard Adams-Bashforth coefficients 
+C     Standard Adams-Bashforth coefficients
 C
 C     NBD .GT. 1
 C     Modified Adams-Bashforth coefficients to be used in con-
@@ -1807,7 +1807,7 @@ C
       subroutine tauinit (tau,ilag)
 C-------------------------------------------------------------------
 C
-C     Set initial time for subintegration 
+C     Set initial time for subintegration
 C
 C-------------------------------------------------------------------
       include 'SIZE'
@@ -1854,7 +1854,7 @@ C--------------------------------------------------------------------
       REAL VZN (LX1,LY1,LZ1,LELV)
       CALL VELCHAR (VX,VXN,VXLAG,NBD,TAU,DTLAG)
       CALL VELCHAR (VY,VYN,VYLAG,NBD,TAU,DTLAG)
-      IF (ldim.EQ.3) 
+      IF (ldim.EQ.3)
      $CALL VELCHAR (VZ,VZN,VZLAG,NBD,TAU,DTLAG)
       return
       END
@@ -1929,7 +1929,7 @@ C
       subroutine lagvel
 C-----------------------------------------------------------------------
 C
-C     Keep old velocity field(s) 
+C     Keep old velocity field(s)
 C
 C-----------------------------------------------------------------------
       include 'SIZE'
@@ -1982,13 +1982,13 @@ C
          IF (CB(1:1).EQ.'V' .OR. CB(1:1).EQ.'v') THEN
            CALL FACCL3 (WORK(1,IE),VX(1,1,1,IE),UNX(1,1,IFACE,IE),IFACE)
            CALL FADDCL3(WORK(1,IE),VY(1,1,1,IE),UNY(1,1,IFACE,IE),IFACE)
-           IF (IF3D) 
+           IF (IF3D)
      $     CALL FADDCL3(WORK(1,IE),VZ(1,1,1,IE),UNZ(1,1,IFACE,IE),IFACE)
            CALL FCAVER (VAVER,WORK,IE,IFACE)
 C
            IF (VAVER.LT.0.) CALL FACEV (HV1MSK,IE,IFACE,0.0,lx1,ly1,lz1)
          ENDIF
-         IF (CB(1:2).EQ.'WS' .OR. CB(1:2).EQ.'ws') 
+         IF (CB(1:2).EQ.'WS' .OR. CB(1:2).EQ.'ws')
      $   CALL FACEV (HV1MSK,IE,IFACE,0.0,lx1,ly1,lz1)
  100   CONTINUE
       ENDIF
@@ -2025,7 +2025,7 @@ c-----------------------------------------------------------------------
       subroutine normsc (h1,semi,l2,linf,x,imesh)
 C---------------------------------------------------------------
 C
-C     Compute error norms of a (scalar) field variable X 
+C     Compute error norms of a (scalar) field variable X
 C     defined on mesh 1 or mesh 2.
 C     The error norms are normalized with respect to the volume
 C     (except for Linf).
@@ -2192,7 +2192,7 @@ C--------------------------------------------------------------------
      $ ,             RESP  (LX2,LY2,LZ2,LELV)
      $ ,             TA1   (LX1,LY1,LZ1,LELV)
      $ ,             TA2   (LX1,LY1,LZ1,LELV)
-     $ ,             TA3   (LX1,LY1,LZ1,LELV) 
+     $ ,             TA3   (LX1,LY1,LZ1,LELV)
       COMMON /SCRMG/ TB1   (LX1,LY1,LZ1,LELV)
      $ ,             TB2   (LX1,LY1,LZ1,LELV)
      $ ,             TB3   (LX1,LY1,LZ1,LELV)
@@ -2271,10 +2271,10 @@ C
       return
       END
 C
-      subroutine opamask (vbdry1,vbdry2,vbdry3) 
+      subroutine opamask (vbdry1,vbdry2,vbdry3)
 C----------------------------------------------------------------------
 C
-C     Antimask the velocity arrays. 
+C     Antimask the velocity arrays.
 C
 C----------------------------------------------------------------------
       include 'SIZE'
@@ -2297,12 +2297,12 @@ C
          if (ifield.eq.ifldmhd) then
             CALL ANTIMSK (VBDRY1,BX,B1MASK,NTOT1)
             CALL ANTIMSK (VBDRY2,BY,B2MASK,NTOT1)
-            IF (ldim.EQ.3) 
+            IF (ldim.EQ.3)
      $      CALL ANTIMSK (VBDRY3,BZ,B3MASK,NTOT1)
          else
             CALL ANTIMSK (VBDRY1,VX,V1MASK,NTOT1)
             CALL ANTIMSK (VBDRY2,VY,V2MASK,NTOT1)
-            IF (ldim.EQ.3) 
+            IF (ldim.EQ.3)
      $      CALL ANTIMSK (VBDRY3,VZ,V3MASK,NTOT1)
          endif
       ENDIF
@@ -2313,7 +2313,7 @@ C
       subroutine opmask (res1,res2,res3)
 C----------------------------------------------------------------------
 C
-C     Mask the residual arrays. 
+C     Mask the residual arrays.
 C
 C----------------------------------------------------------------------
       include 'SIZE'
@@ -2496,7 +2496,7 @@ c-----------------------------------------------------------------------
       integer e,f
       logical ifxy
       real length
- 
+
 c     (1) Face n-t transformation
 
 
@@ -2515,20 +2515,20 @@ c     (1) Face n-t transformation
 
                dotprod = unx(k,1,f,e)*ym1(j1,j2,1,e)
      $                  -uny(k,1,f,e)*xm1(j1,j2,1,e)
-     
+
                ifxy = .true.
-      
-               length = unx(k,1,f,e)*unx(k,1,f,e) 
+
+               length = unx(k,1,f,e)*unx(k,1,f,e)
      $               + uny(k,1,f,e)*uny(k,1,f,e)
                length = sqrt(length)
 
                cost =  unx(k,1,f,e)/length
                sint =  uny(k,1,f,e)/length
-               
+
                rnor = ( r1(j1,j2,1,e)*cost + r2(j1,j2,1,e)*sint )
                rtn1 = (-r1(j1,j2,1,e)*sint + r2(j1,j2,1,e)*cost )
 
-               if (ifxy.and.dotprod .ge. 0.0) then 
+               if (ifxy.and.dotprod .ge. 0.0) then
                   r1(j1,j2,1,e) = rnor
                   r2(j1,j2,1,e) = rtn1
                elseif (ifxy) then
@@ -2548,18 +2548,18 @@ c     (1) Face n-t transformation
                dotprod = unx(k,1,f,e)*ym1(j1,j2,1,e)
      $                  -uny(k,1,f,e)*xm1(j1,j2,1,e)
                ifxy = .true.
-               
-               length = unx(k,1,f,e)*unx(k,1,f,e) 
+
+               length = unx(k,1,f,e)*unx(k,1,f,e)
      $               + uny(k,1,f,e)*uny(k,1,f,e)
                length = sqrt(length)
-               
+
                cost =  unx(k,1,f,e)/length
                sint =  uny(k,1,f,e)/length
-               
+
                rnor = ( r1(j1,j2,1,e)*cost - r2(j1,j2,1,e)*sint )
                rtn1 = ( r1(j1,j2,1,e)*sint + r2(j1,j2,1,e)*cost )
 
-               if(ifxy.and.dotprod .ge. 0.0) then 
+               if(ifxy.and.dotprod .ge. 0.0) then
                   r1(j1,j2,1,e) = rnor
                   r2(j1,j2,1,e) = rtn1
                elseif (ifxy) then
@@ -2826,7 +2826,7 @@ C
       subroutine uzawa (rcg,h1,h2,h2inv,intype,iter)
 C-----------------------------------------------------------------------
 C
-C     Solve the pressure equation by (nested) preconditioned 
+C     Solve the pressure equation by (nested) preconditioned
 C     conjugate gradient iteration.
 C     INTYPE =  0  (steady)
 C     INTYPE =  1  (explicit)
@@ -2844,9 +2844,9 @@ C-----------------------------------------------------------------------
       REAL             H2INV(LX1,LY1,LZ1,LELV)
       COMMON /SCRUZ/   WP   (LX2,LY2,LZ2,LELV)
      $ ,               XCG  (LX2,LY2,LZ2,LELV)
-     $ ,               PCG  (LX2,LY2,LZ2,LELV) 
+     $ ,               PCG  (LX2,LY2,LZ2,LELV)
      $ ,               RPCG (LX2,LY2,LZ2,LELV)
- 
+
       real*8 etime1,dnekclock
       integer*8 ntotg,nxyz2
 
@@ -2856,7 +2856,7 @@ C-----------------------------------------------------------------------
       ITER  = 0
 c
       CALL CHKTCG2 (TOLPS,RCG,ICONV)
-      if (param(21).gt.0.and.tolps.gt.abs(param(21))) 
+      if (param(21).gt.0.and.tolps.gt.abs(param(21)))
      $   TOLPS = abs(param(21))
 C
 c      IF (ICONV.EQ.1) THEN
@@ -2886,7 +2886,7 @@ C        CALL CONVPR  (RCG,tolpss,ICONV,RNORM)
          if (param(21).lt.0) tolpss = abs(param(21))*div0
 
          ratio = rnorm/div0
-         IF (IFPRINT.AND.NIO.EQ.0) 
+         IF (IFPRINT.AND.NIO.EQ.0)
      $   WRITE (6,66) iter,tolpss,rnorm,div0,ratio,istep
    66    format(i5,1p4e12.5,i8,' Divergence')
 c
@@ -2924,7 +2924,7 @@ c        if (ratio.le.1.e-5) goto 9000
             if (iconv.eq.1) then
                rnorm = rnrm1
                ratio = rnrm1/div0
-               if (nio.eq.0) 
+               if (nio.eq.0)
      $         write (6,66) iter,tolpss,rnrm1,div0,ratio,istep
                goto 9000
             endif
@@ -3146,7 +3146,7 @@ C     IMPORTANT NOTE: Use the scratch-arrays carefully!!!!!
 C
 C     The common-block SCRNS is used in CONV1 and CONV2.
 C     The common-blocks CTMP0 and CTMP1 are also used as scratch-arrays
-C     since there is no direct stiffness summation or Helmholtz-solves. 
+C     since there is no direct stiffness summation or Helmholtz-solves.
 C
       include 'SIZE'
       include 'TOTAL'
@@ -3163,7 +3163,7 @@ C
 C
 C     Arrays in parameter list
 C
-      REAL    CONV (LX1,LY1,LZ1,1) 
+      REAL    CONV (LX1,LY1,LZ1,1)
       REAL    FI   (LX1,LY1,LZ1,1)
 
       if (nio.eq.0.and.loglevel.gt.2)
@@ -3175,14 +3175,14 @@ C
       nadvc=icalld
       etime1=dnekclock()
 #endif
- 
+
       nxyz1 = lx1*ly1*lz1
       ntot1 = lx1*ly1*lz1*nelv
       ntotz = lx1*ly1*lz1*nelfld(ifield)
       ntott = lx1*ly1*lz1*nelt
- 
+
       call rzero  (conv,ntott)
- 
+
       if (ifdgfld(ifield)) then
          call convect_dg (conv,fi,.false.,vxd,vyd,vzd,.true.)
          goto 100
@@ -3193,7 +3193,7 @@ C
 
       if (.not. ifdeal(ifield)) then
          call conv1 (conv,fi)
-      elseif (param(99).eq.2.or.param(99).eq.3) then  
+      elseif (param(99).eq.2.or.param(99).eq.3) then
          call conv1d(conv,fi)
       elseif (param(99).eq.4) then
          if (ifpert) then
@@ -3227,12 +3227,12 @@ C
 C--------------------------------------------------------------------
       include 'SIZE'
       include 'TOTAL'
-      REAL           DFI (LX1,LY1,LZ1,1) 
-      REAL           FI  (LX1,LY1,LZ1,1) 
+      REAL           DFI (LX1,LY1,LZ1,1)
+      REAL           FI  (LX1,LY1,LZ1,1)
 c
       COMMON /CTMP0/ TA1  (LX1,LY1,LZ1,LELV)
-     $             , DFID (LXD,LYD,LZD,LELV) 
-     $             , TA1D (LXD,LYD,LZD,lelv) 
+     $             , DFID (LXD,LYD,LZD,LELV)
+     $             , TA1D (LXD,LYD,LZD,lelv)
 C
       integer icalld
       save icalld
@@ -3541,7 +3541,7 @@ c     Operation count
 
       call velchar (vx,vxn,vxlag,nbd,tau,dtlag)
       call velchar (vy,vyn,vylag,nbd,tau,dtlag)
-      if (ldim.eq.3) 
+      if (ldim.eq.3)
      $call velchar (vz,vzn,vzlag,nbd,tau,dtlag)
 c
       ntot = lx1*ly1*lz1*nelv
@@ -3893,13 +3893,13 @@ C
          IF (CB(1:1).EQ.'V' .OR. CB(1:1).EQ.'v') THEN
            CALL FACCL3 (WORK(1,IE),VX(1,1,1,IE),UNX(1,1,IFACE,IE),IFACE)
            CALL FADDCL3(WORK(1,IE),VY(1,1,1,IE),UNY(1,1,IFACE,IE),IFACE)
-           IF (IF3D) 
+           IF (IF3D)
      $     CALL FADDCL3(WORK(1,IE),VZ(1,1,1,IE),UNZ(1,1,IFACE,IE),IFACE)
            CALL FCAVER (VAVER,WORK,IE,IFACE)
 C
            IF (VAVER.LT.0.) CALL FACEV (mask,IE,IFACE,0.0,lx1,ly1,lz1)
          ENDIF
-         IF (CB(1:2).EQ.'WS' .OR. CB(1:2).EQ.'ws') 
+         IF (CB(1:2).EQ.'WS' .OR. CB(1:2).EQ.'ws')
      $   CALL FACEV (mask,IE,IFACE,0.0,lx1,ly1,lz1)
  100   CONTINUE
       ENDIF
@@ -3973,7 +3973,7 @@ C           Stage 1.
 C
             CALL FRKCONV (RKX1,VEL1,HV1MSK)
             CALL FRKCONV (RKY1,VEL2,HV2MSK)
-            IF (ldim.EQ.3) 
+            IF (ldim.EQ.3)
      $      CALL FRKCONV (RKZ1,VEL3,HV3MSK)
 C
 C
@@ -4064,7 +4064,7 @@ c-----------------------------------------------------------------------
       subroutine opdiv(outfld,inpx,inpy,inpz)
 C---------------------------------------------------------------------
 C
-C     Compute OUTFLD = SUMi Di*INPi, 
+C     Compute OUTFLD = SUMi Di*INPi,
 C     the divergence of the vector field (INPX,INPY,INPZ)
 C
 C---------------------------------------------------------------------
@@ -4095,7 +4095,7 @@ c-----------------------------------------------------------------------
       subroutine opgradt(outx,outy,outz,inpfld)
 C------------------------------------------------------------------------
 C
-C     Compute DTx, DTy, DTz of an input field INPFLD 
+C     Compute DTx, DTy, DTz of an input field INPFLD
 C
 C-----------------------------------------------------------------------
       include 'SIZE'
@@ -4107,7 +4107,7 @@ C-----------------------------------------------------------------------
 C
       call cdtp (outx,inpfld,rxm2,sxm2,txm2,1)
       call cdtp (outy,inpfld,rym2,sym2,tym2,2)
-      if (ldim.eq.3) 
+      if (ldim.eq.3)
      $   call cdtp (outz,inpfld,rzm2,szm2,tzm2,3)
 C
       return
@@ -4167,7 +4167,7 @@ c
       return
       end
 c-----------------------------------------------------------------------
-      subroutine wgradm1(ux,uy,uz,u,nel) ! weak form of grad 
+      subroutine wgradm1(ux,uy,uz,u,nel) ! weak form of grad
 c
 c     Compute gradient of T -- mesh 1 to mesh 1 (vel. to vel.)
 c
@@ -4228,21 +4228,21 @@ C
 C     construct viscous term:
 c
 c     DEL*[mue*(DEL V + (DEL V)^T - 2/3*DEL*V *I)]
-c                 =  
+c                 =
 c     2*DEL*[mue*(S - 1/3*QTL*I)]
 c
 c     where mue is the viscosity, S the strain rate tensor,
-c     tr(S) the trace of S and I the indentitiy matrix. 
+c     tr(S) the trace of S and I the indentitiy matrix.
 c
 c     NOTE: for now only for incompressible flows
-c           In the compressible case we need to compute S using 
-c           a kth-order extrapolation scheme because we cannot 
+c           In the compressible case we need to compute S using
+c           a kth-order extrapolation scheme because we cannot
 c           use the existing MAKEABF extrapolater and we need
 c           to use mue/QTL from the thermo-chemical subsystem.
-c           CAUTION: we cannot use BFX,BFY,BFZ anymore. Some 
+c           CAUTION: we cannot use BFX,BFY,BFZ anymore. Some
 c                    extra handling in plan4 is needed to add the
-c                    viscous term to the RHS!   
- 
+c                    viscous term to the RHS!
+
 C----------------------------------------------------------------------
       INCLUDE 'SIZE'
       INCLUDE 'SOLN'
@@ -4267,12 +4267,12 @@ C----------------------------------------------------------------------
 
       ! CONSTRUCT strain rate tensor S (SXX, ..., SZZ)
       ! CALL MAKEABS
-      CALL COMP_SIEJ(VX,VY,VZ) 
+      CALL COMP_SIEJ(VX,VY,VZ)
 
       ! substract trace of S
 c      CALL ADD4  (W1,SXX,SYY,SZZ,NTOT)
-      CALL COPY  (W1,QTL,ntot)  
-      fac = -1./3. 
+      CALL COPY  (W1,QTL,ntot)
+      fac = -1./3.
       CALL CMULT (W1,fac,NTOT)
       CALL ADD2  (SXX,W1,NTOT)
       CALL ADD2  (SYY,W1,NTOT)
@@ -4292,12 +4292,12 @@ c      CALL ADD4  (W1,SXX,SYY,SZZ,NTOT)
       CALL RONE(W2,NTOT)
       fac = 2.0
       CALL CMULT  (W2,fac,NTOT)
-      
+
 c add to RHS (BFX,BFY,BFZ)
       CALL OPDIV (W1,SXX,SXY,SXZ)
       CALL COL2  (W1,W2,NTOT)
       CALL ADD2  (BFX,W1,NTOT)
-      
+
       CALL OPDIV (W1,SXY,SYY,SYZ)
       CALL COL2  (W1,W2,NTOT)
       CALL ADD2  (BFY,W1,NTOT)
@@ -4359,9 +4359,9 @@ C
       ENDIF
 C
       fac = 0.5
-      CALL CMULT (EXY,fac,NTOT1) 
-      CALL CMULT (EXZ,fac,NTOT1)  
-      CALL CMULT (EYZ,fac,NTOT1) 
+      CALL CMULT (EXY,fac,NTOT1)
+      CALL CMULT (EXZ,fac,NTOT1)
+      CALL CMULT (EYZ,fac,NTOT1)
 
       RETURN
       END
@@ -4389,9 +4389,9 @@ c
 
       call bcneusc(out,1)
       call axhelm(wrk,a,diff,h2,imesh,1)
-      call sub2 (out,wrk,ntot)  
- 
-      ifield = ifield_ 
+      call sub2 (out,wrk,ntot)
+
+      ifield = ifield_
 
       return
       end
@@ -4470,7 +4470,7 @@ c-----------------------------------------------------------------------
       subroutine expl_strs_e_3d(w1,w2,w3,u1,u2,u3,e)
 
 c     Evaluate, for element e,
-c     
+c
 c     /dvi\T  /     dui       duj \
 c     |---|   | dnu ---  + nu --- |    (no boundary terms at present)
 c     \dxj/   \     dxj       dxi /
@@ -4550,7 +4550,7 @@ c-----------------------------------------------------------------------
 
 c
 c     Evaluate, for element e,
-c     
+c
 c     /dvi\T  /     dui       duj \
 c     |---|   | dnu ---  + nu --- |    (no boundary terms at present)
 c     \dxj/   \     dxj       dxi /
@@ -4720,7 +4720,7 @@ c     dgradl holds GLL-based derivative / interpolation operators
       common /dgradl/ d(ldg),dt(ldg),dg(ldg),dgt(ldg),jgl(ldg),jgt(ldg)
      $             , wkd(lwkd)
       real jgl,jgt
- 
+
 c     Pointers into GLL-based derivative / interpolation operators
 
       parameter (ld=2*lxd)
